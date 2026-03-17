@@ -5223,6 +5223,10 @@ static bool vtd_check_hiod(IntelIOMMUState *s, VTDHostIOMMUDevice *vtd_hiod,
         return false;
     }
 
+    if (vtd->ecap_reg & VTD_ECAP_SMPWC) {
+        s->smpwc = true;    
+    }
+
     return true;
 #endif
 
@@ -5468,6 +5472,9 @@ static void vtd_cap_init(IntelIOMMUState *s)
     /* TODO: read cap/ecap from host to decide which cap to be exposed. */
     if (s->flts) {
         s->ecap |= VTD_ECAP_SMTS | VTD_ECAP_FLTS;
+        if (s->smpwc) {
+            s->ecap |= VTD_ECAP_SMPWC;
+        }
         if (s->fs1gp) {
             s->cap |= VTD_CAP_FS1GP;
         }

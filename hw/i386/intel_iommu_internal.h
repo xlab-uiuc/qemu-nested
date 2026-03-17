@@ -182,6 +182,7 @@
 #define VTD_IRTA_SIZE_MASK          (0xfULL)
 
 /* ECAP_REG */
+#define VTD_ECAP_C                  (1ULL << 0)
 /* (offset >> 4) << 8 */
 #define VTD_ECAP_IRO                (DMAR_IOTLB_REG_OFFSET << 4)
 #define VTD_ECAP_QI                 (1ULL << 1)
@@ -199,6 +200,7 @@
 #define VTD_ECAP_SMTS               (1ULL << 43)
 #define VTD_ECAP_SLTS               (1ULL << 46)
 #define VTD_ECAP_FLTS               (1ULL << 47)
+#define VTD_ECAP_SMPWC              (1ULL << 48)
 
 /* CAP_REG */
 /* (offset >> 4) << 24 */
